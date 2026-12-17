@@ -75,6 +75,11 @@
         .accent-border-l { border-left-color: var(--accent); }
         .modal-bg { background-color: rgba(10, 12, 16, 0.92); }
 
+        .voted-option {
+            border-color: var(--accent) !important;
+            background-color: var(--accent-soft) !important;
+        }
+
         .highlight-pulse {
             animation: ahPulse 1.6s ease-out 2;
             border-color: var(--accent) !important;
@@ -91,7 +96,7 @@
         ::-webkit-scrollbar-thumb { background: #2a2e37; border-radius: 3px; }
     </style>
 </head>
-<body data-theme="orange" class="min-h-screen flex flex-col justify-between pb-12">
+<body data-theme="orange" class="min-h-screen flex flex-col justify-between pb-24 md:pb-12">
 
     <!-- Admin Indicator Banner -->
     <div id="adminBanner" class="hidden fixed top-0 left-0 right-0 z-40 bg-amber-500/20 border-b border-amber-500/30 text-amber-300 text-xs text-center py-1.5 px-4 flex items-center justify-center gap-2">
@@ -148,45 +153,45 @@
         <!-- LINKS & CONTENT SECTION -->
         <main class="space-y-3.5">
 
-            <!-- ANNOUNCEMENT / PRIORITY LINK BANNER (SUPPORTS INTERNAL #news, #video, #poll, #garage OR EXTERNAL URL) -->
-            <div id="announcementBanner" class="card rounded-2xl p-4 border border-white/10 accent-soft-bg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex items-start sm:items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl accent-bg text-white flex items-center justify-center shrink-0">
-                        <i data-lucide="megaphone" class="w-4 h-4"></i>
+            <!-- ПУНКТ 2: ПЛАШКА ПЕРЕХОДУ З НОВИНИ ОСНОВНОГО САЙТУ -->
+            <div id="fromMainSiteBanner" class="hidden card rounded-2xl p-3.5 border border-white/15 bg-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl accent-soft-bg accent-text flex items-center justify-center shrink-0">
+                        <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
                     </div>
                     <div>
-                        <div class="text-[10px] font-semibold uppercase tracking-wider accent-text">Оголошення та новини</div>
-                        <p id="announcementText" class="text-xs sm:text-sm font-medium text-white">Свіжий розбір авто та новини спільноти вже доступні!</p>
+                        <div class="text-[10px] font-semibold uppercase tracking-wider accent-text">Перехід з новини основного сайту</div>
+                        <p id="fromMainSiteContextText" class="text-xs text-white font-medium">Вас направлено до потрібного розділу в додатку AUTOHUB.</p>
                     </div>
                 </div>
-                <a id="announcementBtn" href="https://t.me/FoXNEWofficial" class="shrink-0 px-3.5 py-2 rounded-xl accent-bg text-white text-xs font-semibold transition text-center">
-                    <span id="announcementBtnLabel">Перейти</span> ↗
-                </a>
+                <div class="flex items-center gap-2 shrink-0">
+                    <a id="backToMainNewsLink" href="index.html" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-[11px] font-semibold transition">
+                        Назад на сайт
+                    </a>
+                    <button type="button" onclick="dismissFromMainSiteBanner()" class="px-2.5 py-1.5 rounded-xl text-gray-400 hover:text-white text-[11px] transition">
+                        ✕
+                    </button>
+                </div>
             </div>
 
-            <!-- LATEST VIDEO BANNER -->
-            <div id="videoSection" class="card rounded-2xl p-4 md:p-5 border-l-4 accent-border-l overflow-hidden">
-                <div class="flex items-center justify-between mb-3">
-                    <div class="flex items-center gap-2 text-xs font-semibold accent-text">
-                        <i data-lucide="flame" class="w-4 h-4"></i>
-                        <span>ОСТАННІЙ ВИПУСК НА YOUTUBE</span>
+            <!-- ПУНКТ 4: ШВИДКЕ МОБІЛЬНЕ ВІКНО «ЗАПРОПОНУВАТИ АВТО / ІДЕЮ» У ДВА КЛІКИ -->
+            <div class="card rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-xl accent-soft-bg accent-text flex items-center justify-center shrink-0">
+                        <i data-lucide="zap" class="w-4 h-4"></i>
                     </div>
-                    <a id="mainYoutubeLinkHeader" href="https://youtube.com/@aut0hub-ua-f3q" target="_blank" rel="noopener noreferrer" class="text-xs text-gray-400 hover:text-white flex items-center gap-1 transition">
-                        <span>На канал</span>
-                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                    </a>
+                    <div class="min-w-0">
+                        <h3 class="text-xs sm:text-sm font-semibold text-white truncate">Швидка відправка з телефону</h3>
+                        <p class="text-[11px] text-gray-400 truncate">Запропонувати ідею або авто в гараж за пару кліків</p>
+                    </div>
                 </div>
+                <button type="button" onclick="openQuickSubmitModal('idea')" class="shrink-0 px-3.5 py-2 rounded-xl accent-bg text-white text-xs font-semibold transition flex items-center gap-1.5">
+                    <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+                    <span>Швидко</span>
+                </button>
+            </div>
 
-                <a id="youtubePreviewCard" href="https://youtu.be/GGmVsoxtA6g?si=0RFJ8gT4dJh8WSci" target="_blank" rel="noopener noreferrer" class="block relative w-full aspect-video rounded-xl overflow-hidden border border-white/10 mb-3 shadow-lg group bg-slate-900">
-                    <img id="latestVideoThumb" src="https://img.youtube.com/vi/GGmVsoxtA6g/hqdefault.jpg" alt="AUTOHUB YouTube Preview" class="w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-95 transition duration-300">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col items-center justify-center">
-                        <div class="w-16 h-16 rounded-full bg-red-600/95 group-hover:bg-red-500 text-white flex items-center justify-center shadow-2xl shadow-red-600/40 group-hover:scale-110 transition">
-                            <i data-lucide="play" class="w-7 h-7 fill-white ml-0.5"></i>
-                        </div>
-                        <span class="mt-3 text-xs font-semibold text-white bg-black/75 px-3 py-1 rounded-full border border-white/10">
-                            Відкрити відео на YouTube
-                        </span>
-                    </div>
+            <!-- ANNOUNCEMENT / PRIORITY LINK BANNER (SUPPORTS INTERNAL #news, #video, #poll, #garage OR EXTERNAL URL) -->
                 </a>
 
                 <div class="flex items-center justify-between gap-3">
@@ -213,7 +218,7 @@
                 <p id="garageTipText" class="text-xs sm:text-sm text-gray-300 leading-relaxed">Перед поїздкою в холодну погоду перевіряйте тиск у шинах: на морозі він падає, що погіршує зчеплення та збільшує витрату пального.</p>
             </div>
 
-            <!-- WEEKLY POLL IN FIREBASE -->
+            <!-- WEEKLY POLL IN FIREBASE (WITH SINGLE-VOTE PROTECTION PER DEVICE) -->
             <div id="pollCard" class="card rounded-2xl p-4 md:p-5 space-y-3">
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2 text-xs font-semibold accent-text">
@@ -242,7 +247,13 @@
                         </div>
                     </button>
                 </div>
-                <p id="pollStatusHint" class="text-[11px] text-gray-400">Натисніть на варіант, щоб проголосувати.</p>
+
+                <div class="flex items-center justify-between gap-2 pt-0.5">
+                    <p id="pollStatusHint" class="text-[11px] text-gray-400">Натисніть на варіант, щоб проголосувати (1 голос з пристрою).</p>
+                    <button type="button" id="changeVoteBtn" onclick="allowChangeVote()" class="hidden text-[11px] accent-text hover:underline font-medium shrink-0">
+                        Змінити вибір
+                    </button>
+                </div>
             </div>
 
             <!-- SUBSCRIBERS GARAGE / CAR OF THE WEEK -->
@@ -347,6 +358,91 @@
             <p>© 2026 AUTOHUB. Всі права захищено.</p>
         </div>
     </footer>
+
+    <!-- ПУНКТ 1: ЗАКРІПЛЕНИЙ НИЖНІЙ РЯДОК ЯК У МОБІЛЬНОМУ ДОДАТКУ -->
+    <nav id="mobileBottomNav" aria-label="Швидка навігація додатку" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#12151c]/95 backdrop-blur border-t border-white/10 px-2 py-1.5">
+        <div class="max-w-md mx-auto grid grid-cols-4 gap-1 text-[10px] font-semibold">
+            <button type="button" data-nav-target="videoSection" onclick="scrollToAppSection('videoSection', this)" class="ah-bottom-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-gray-300 hover:text-white transition">
+                <i data-lucide="flame" class="w-4 h-4 mb-0.5 accent-text"></i>
+                <span>Відео</span>
+            </button>
+            <button type="button" data-nav-target="subscribersGarageCard" onclick="scrollToAppSection('subscribersGarageCard', this)" class="ah-bottom-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-gray-300 hover:text-white transition">
+                <i data-lucide="car" class="w-4 h-4 mb-0.5 accent-text"></i>
+                <span>Гараж</span>
+            </button>
+            <button type="button" data-nav-target="pollCard" onclick="scrollToAppSection('pollCard', this)" class="ah-bottom-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-gray-300 hover:text-white transition">
+                <i data-lucide="bar-chart-2" class="w-4 h-4 mb-0.5 accent-text"></i>
+                <span>Опитування</span>
+            </button>
+            <button type="button" onclick="openQuickSubmitModal('idea')" class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-gray-300 hover:text-white transition">
+                <i data-lucide="plus-circle" class="w-4 h-4 mb-0.5 accent-text"></i>
+                <span>Додати</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ПУНКТ 4: МОДАЛЬНЕ ВІКНО ШВИДКОЇ ВІДПРАВКИ (ІДЕЯ АБО АВТО У ДВА КЛІКИ) -->
+    <div id="quickSubmitModal" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-3 sm:p-4 modal-bg">
+        <div class="card w-full max-w-md rounded-2xl p-5 sm:p-6 relative shadow-2xl">
+            <button type="button" onclick="closeQuickSubmitModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="mb-3">
+                <h3 class="font-bold text-white text-base">Швидка пропозиція</h3>
+                <p class="text-[11px] text-gray-400">Оберіть тип і надішліть за кілька секунд</p>
+            </div>
+
+            <!-- Перемикач режиму у два кліки -->
+            <div class="grid grid-cols-2 gap-2 mb-3.5 text-xs font-semibold">
+                <button type="button" id="quickModeIdeaBtn" onclick="switchQuickSubmitMode('idea')" class="py-2 px-3 rounded-xl accent-bg text-white transition">
+                    💡 Ідея для відео
+                </button>
+                <button type="button" id="quickModeCarBtn" onclick="switchQuickSubmitMode('car')" class="py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition">
+                    🚗 Своє авто в гараж
+                </button>
+            </div>
+
+            <form id="quickSubmitForm" onsubmit="handleQuickSubmit(event)" class="space-y-2.5 text-xs">
+                <div>
+                    <label class="block text-[11px] text-gray-400 mb-1">Ваше ім'я / нікнейм</label>
+                    <input type="text" id="quickAuthorInput" required maxlength="40" placeholder="Наприклад: Тарас" class="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-white/30">
+                </div>
+
+                <!-- Поле для авто (видно лише у режимі 'car') -->
+                <div id="quickCarFields" class="hidden space-y-2.5">
+                    <div>
+                        <label class="block text-[11px] text-gray-400 mb-1">Марка, модель та рік</label>
+                        <input type="text" id="quickCarModelInput" maxlength="60" placeholder="Наприклад: VW Golf Mk4 1.9 TDI" class="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-white/30">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-gray-400 mb-1">Посилання на фото (URL)</label>
+                        <input type="url" id="quickCarPhotoInput" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-white/30">
+                    </div>
+                </div>
+
+                <div>
+                    <label id="quickTextLabel" class="block text-[11px] text-gray-400 mb-1">Коротко про ідею</label>
+                    <textarea id="quickTextInput" required rows="2" maxlength="160" placeholder="Яке авто розібрати або яку тему зняти?" class="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-white/30 resize-none"></textarea>
+                </div>
+
+                <button type="submit" id="quickSubmitBtn" class="w-full py-2.5 rounded-xl accent-bg text-white font-semibold transition">
+                    Надіслати
+                </button>
+            </form>
+
+            <div id="quickSubmitSuccess" class="hidden text-center py-5 space-y-2">
+                <div class="w-10 h-10 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center mx-auto">
+                    <i data-lucide="check" class="w-5 h-5"></i>
+                </div>
+                <h4 id="quickSuccessTitle" class="text-sm font-bold text-white">Надіслано!</h4>
+                <p id="quickSuccessDesc" class="text-xs text-gray-400">Дякуємо за участь у житті AUTOHUB.</p>
+                <button type="button" onclick="closeQuickSubmitModal()" class="mt-2 px-4 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition">
+                    Закрити
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- MODAL: SUBMIT CAR TO GARAGE -->
     <div id="garageSubmitModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-bg">
@@ -521,6 +617,18 @@
                     </div>
 
                     <div class="p-3.5 bg-white/5 rounded-xl border border-white/5 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-semibold text-amber-400">📊 Опитування тижня</span>
+                            <button type="button" onclick="resetPollVotes()" class="text-[10px] text-red-300 hover:text-red-200 underline">Скинути голоси</button>
+                        </div>
+                        <input type="text" id="adminPollQuestion" placeholder="Питання опитування" class="w-full px-3 py-1.5 bg-black/40 border border-white/10 rounded-lg text-white text-xs">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <input type="text" id="adminPollOptA" placeholder="Варіант А" class="w-full px-3 py-1.5 bg-black/40 border border-white/10 rounded-lg text-white text-xs">
+                            <input type="text" id="adminPollOptB" placeholder="Варіант Б" class="w-full px-3 py-1.5 bg-black/40 border border-white/10 rounded-lg text-white text-xs">
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 bg-white/5 rounded-xl border border-white/5 space-y-2">
                         <span class="font-semibold text-amber-400 block">🎬 Останній випуск (YouTube)</span>
                         <input type="text" id="adminLatestVideoUrl" placeholder="https://youtu.be/..." class="w-full px-3 py-1.5 bg-black/40 border border-white/10 rounded-lg text-white text-xs">
                         <input type="text" id="adminLatestVideoTitle" placeholder="Заголовок випуску" class="w-full px-3 py-1.5 bg-black/40 border border-white/10 rounded-lg text-white text-xs">
@@ -537,116 +645,29 @@
                     <div id="adminGarageCarsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                 </div>
 
-                <div id="adminPanelIdeas" class="hidden space-y-3">
-                    <div id="adminIdeasList" class="space-y-2 text-[11px] text-gray-300"></div>
-                </div>
-            </div>
-
-            <div class="mt-4 pt-3 border-t border-white/10 space-y-2 shrink-0">
-                <button id="saveCloudBtn" onclick="applyAdminChanges()" class="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-black font-semibold rounded-xl transition text-xs">
-                    Зберегти та синхронізувати
-                </button>
-                <button onclick="closeAdminModal()" class="w-full py-2 bg-red-500/20 hover:bg-red-500/30 text-red-400 text-xs font-semibold rounded-xl transition border border-red-500/20">
-                    Вийти з адмін-панелі
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        const FIREBASE_DB_URLS = [
-            "https://autohub-94cf7-default-rtdb.europe-west1.firebasedatabase.app",
-            "https://autohub-official-default-rtdb.europe-west1.firebasedatabase.app"
-        ];
-        const ALLOWED_ADMIN_EMAIL = "artemmasanov993@gmail.com";
-        const TRUSTED_DEVICE_KEY = "autohub_trusted_device_v1";
-        const LOCAL_GARAGE_KEY = "autohub_garage_cars_v1";
-        const LOCAL_IDEAS_KEY = "autohub_ideas_v1";
-        const LOCAL_CONFIG_KEY = "autohub_config_v1";
-        const THEMES = ["orange", "neon", "garage"];
-
-        let currentConfigState = {
-            theme: "orange",
-            mainSiteUrl: "index.html",
-            announcementActive: true,
-            announcementText: "Свіжий розбір авто та новини спільноти вже доступні!",
-            announcementBtnLabel: "Перейти",
-            announcementUrl: "https://t.me/FoXNEWofficial",
-            garageActive: true,
-            garageTitle: "ГАРАЖ ДНЯ • АВТО-ЛАЙФХАК",
-            garageTip: "Перед поїздкою в холодну погоду перевіряйте тиск у шинах: на морозі він падає, що погіршує зчеплення та збільшує витрату пального.",
-            pollActive: true,
-            pollQuestion: "Який формат відео знімати наступним?",
-            pollOptA: "Історія та еволюція легендарних авто",
-            pollOptB: "Практичні поради та розбір поломок",
-            subGarageActive: true,
-            emailTarget: ALLOWED_ADMIN_EMAIL,
-            logoUrl: "https://cdn.phototourl.com/anon/2026-11-19-7f8a5074-71b4-4ab7-bebb-dae62bd23fc4.jpg",
-            ytStat: "Тест",
-            tgStat: "Тест",
-            ttStat: "Тест",
-            latestVideoUrl: "https://youtu.be/GGmVsoxtA6g?si=0RFJ8gT4dJh8WSci",
-            latestVideoTitle: "Еволюція ПАЗ",
-            ytUrl: "https://youtube.com/@aut0hub-ua-f3q",
-            tgUrl: "https://t.me/FoXNEWofficial",
-            igUrl: "https://www.instagram.com/art_3mmash?igsh=MTZ1Y3hyZmVzaGRmMw==",
-            ttUrl: "https://www.tiktok.com/@automhub?_r=1&_t=ZS-97ocjEaQUVN"
-        };
-
-        let adminGarageEntries = [];
-        let pollState = { votesA: 0, votesB: 0 };
-        let logoClicks = 0;
-        let logoClickTimer = null;
-        let liveEventSource = null;
-        let lastKnownSyncStamp = "";
-
-        function safeLocalGet(key, fallback = null) {
-            try {
-                const raw = localStorage.getItem(key);
-                return raw !== null ? JSON.parse(raw) : fallback;
-            } catch (e) { return fallback; }
-        }
-
-        function safeLocalSet(key, value) {
-            try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
-        }
-
-        function renderIconsSafely() {
-            try { if (window.lucide?.createIcons) window.lucide.createIcons(); } catch (e) {}
-        }
-
-        async function fetchFirebaseAll(path) {
-            const results = [];
-            for (const baseUrl of FIREBASE_DB_URLS) {
-                try {
-                    const res = await fetch(`${baseUrl}${path}?t=${Date.now()}`);
-                    results.push({ baseUrl, ok: res.ok, data: res.ok ? await res.json() : null });
-                } catch (e) {
-                    results.push({ baseUrl, ok: false, data: null });
-                }
-            }
-            return results;
-        }
-
-        async function writeFirebaseAll(path, method, payload) {
-            let anySuccess = false;
-            for (const baseUrl of FIREBASE_DB_URLS) {
-                try {
-                    const res = await fetch(`${baseUrl}${path}`, {
-                        method,
-                        headers: { "Content-Type": "application/json" },
-                        body: payload !== undefined ? JSON.stringify(payload) : undefined
-                    });
-                    if (res.ok) anySuccess = true;
-                } catch (e) {}
-            }
-            return { ok: anySuccess };
-        }
-
         // Двосторонні переходи між основним сайтом і додатком (через ?section=video|news|poll|garage|ideas або #хеш)
         function handleDeepLinkFromUrl() {
             const params = new URLSearchParams(window.location.search);
+            const fromSource = (params.get("from") || "").toLowerCase();
+            const newsTitle = (params.get("newsTitle") || params.get("title") || "").trim();
+            const returnUrl = (params.get("returnUrl") || currentConfigState.mainSiteUrl || "index.html").trim();
             const target = (params.get("section") || window.location.hash.replace("#", "") || "").toLowerCase();
+
+            // ПУНКТ 2: Якщо користувач перейшов з новини основного сайту — показуємо контекстну плашку
+            if (fromSource === "news" || params.has("newsTitle")) {
+                const banner = document.getElementById("fromMainSiteBanner");
+                const ctxText = document.getElementById("fromMainSiteContextText");
+                const backLink = document.getElementById("backToMainNewsLink");
+                if (banner) banner.classList.remove("hidden");
+                if (backLink) backLink.href = returnUrl || "index.html";
+                if (ctxText) {
+                    ctxText.textContent = newsTitle
+                        ? `Ви перейшли з новини «${newsTitle}» на основному сайті.`
+                        : "Вас направлено з новини основного сайту у відповідний блок додатка.";
+                }
+                renderIconsSafely();
+            }
+
             if (!target) return;
 
             const map = {
@@ -665,9 +686,118 @@
                     el.scrollIntoView({ behavior: "smooth", block: "center" });
                     el.classList.add("highlight-pulse");
                     setTimeout(() => el.classList.remove("highlight-pulse"), 3500);
-                }, 300);
+                }, 250);
             }
         }
+
+        window.dismissFromMainSiteBanner = function () {
+            document.getElementById("fromMainSiteBanner")?.classList.add("hidden");
+        };
+
+        // ПУНКТ 1: Швидка прокрутка з нижнього мобільного рядка
+        window.scrollToAppSection = function (sectionId, btnEl) {
+            const el = document.getElementById(sectionId);
+            if (!el) return;
+            document.querySelectorAll(".ah-bottom-nav-btn").forEach(btn => {
+                btn.classList.remove("bg-white/10", "text-white");
+                btn.classList.add("text-gray-300");
+            });
+            if (btnEl) {
+                btnEl.classList.remove("text-gray-300");
+                btnEl.classList.add("bg-white/10", "text-white");
+            }
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+            el.classList.add("highlight-pulse");
+            setTimeout(() => el.classList.remove("highlight-pulse"), 2200);
+        };
+
+        // ПУНКТ 4: Швидке мобільне вікно (Ідея або Авто у два кліки)
+        let quickSubmitMode = "idea";
+
+        window.switchQuickSubmitMode = function (mode) {
+            quickSubmitMode = mode === "car" ? "car" : "idea";
+            const ideaBtn = document.getElementById("quickModeIdeaBtn");
+            const carBtn = document.getElementById("quickModeCarBtn");
+            const carFields = document.getElementById("quickCarFields");
+            const carModelInput = document.getElementById("quickCarModelInput");
+            const carPhotoInput = document.getElementById("quickCarPhotoInput");
+            const textLabel = document.getElementById("quickTextLabel");
+            const textInput = document.getElementById("quickTextInput");
+
+            const isCar = quickSubmitMode === "car";
+            if (ideaBtn) {
+                ideaBtn.className = !isCar
+                    ? "py-2 px-3 rounded-xl accent-bg text-white transition"
+                    : "py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition";
+            }
+            if (carBtn) {
+                carBtn.className = isCar
+                    ? "py-2 px-3 rounded-xl accent-bg text-white transition"
+                    : "py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition";
+            }
+            if (carFields) carFields.classList.toggle("hidden", !isCar);
+            if (carModelInput) carModelInput.required = isCar;
+            if (carPhotoInput) carPhotoInput.required = isCar;
+            if (textLabel) textLabel.textContent = isCar ? "Коротко про авто" : "Коротко про ідею";
+            if (textInput) textInput.placeholder = isCar ? "Двигун, комплектація або історія авто..." : "Яке авто розібрати або яку тему зняти?";
+        };
+
+        window.openQuickSubmitModal = function (initialMode = "idea") {
+            document.getElementById("quickSubmitForm")?.reset();
+            document.getElementById("quickSubmitForm")?.classList.remove("hidden");
+            document.getElementById("quickSubmitSuccess")?.classList.add("hidden");
+            switchQuickSubmitMode(initialMode);
+            document.getElementById("quickSubmitModal")?.classList.remove("hidden");
+            renderIconsSafely();
+        };
+
+        window.closeQuickSubmitModal = function () {
+            document.getElementById("quickSubmitModal")?.classList.add("hidden");
+        };
+
+        window.handleQuickSubmit = async function (event) {
+            event.preventDefault();
+            const author = (document.getElementById("quickAuthorInput")?.value || "").trim();
+            const text = (document.getElementById("quickTextInput")?.value || "").trim();
+            if (!author || !text) return;
+
+            if (quickSubmitMode === "car") {
+                const model = (document.getElementById("quickCarModelInput")?.value || "").trim();
+                const photoUrl = (document.getElementById("quickCarPhotoInput")?.value || "").trim();
+                const newCar = {
+                    id: `car_${Date.now()}`,
+                    owner: author,
+                    model,
+                    photoUrl,
+                    description: text,
+                    desc: text,
+                    status: "pending",
+                    approved: false,
+                    createdAt: Date.now()
+                };
+                adminGarageEntries = [newCar, ...adminGarageEntries];
+                safeLocalSet(LOCAL_GARAGE_KEY, adminGarageEntries);
+                renderAdminGarageCars();
+                await writeFirebaseAll(`/garageCars/${encodeURIComponent(newCar.id)}.json`, "PUT", newCar);
+                const tEl = document.getElementById("quickSuccessTitle");
+                const dEl = document.getElementById("quickSuccessDesc");
+                if (tEl) tEl.textContent = "Авто надіслано на модерацію!";
+                if (dEl) dEl.textContent = "Після схвалення з'явиться у блоці «Гараж підписників».";
+            } else {
+                const item = { id: `idea_${Date.now()}`, name: author, message: text, createdAt: Date.now() };
+                const existing = safeLocalGet(LOCAL_IDEAS_KEY, []);
+                safeLocalSet(LOCAL_IDEAS_KEY, [item, ...(Array.isArray(existing) ? existing : [])]);
+                await writeFirebaseAll(`/ideas/${encodeURIComponent(item.id)}.json`, "PUT", item);
+                const tEl = document.getElementById("quickSuccessTitle");
+                const dEl = document.getElementById("quickSuccessDesc");
+                if (tEl) tEl.textContent = "Ідею збережено!";
+                if (dEl) dEl.textContent = "Дякуємо! Пропозиція вже передана в AUTOHUB.";
+            }
+
+            document.getElementById("quickSubmitForm")?.classList.add("hidden");
+            document.getElementById("quickSubmitSuccess")?.classList.remove("hidden");
+            renderIconsSafely();
+        };
 
         function applyTheme(themeName) {
             const validTheme = THEMES.includes(themeName) ? themeName : "orange";
@@ -691,9 +821,15 @@
         }
 
         function applyConfigToDOM(cfg = currentConfigState) {
+            const prevQuestion = currentConfigState.pollQuestion;
             currentConfigState = { ...currentConfigState, ...(cfg || {}) };
             safeLocalSet(LOCAL_CONFIG_KEY, currentConfigState);
             applyTheme(currentConfigState.theme);
+
+            if (prevQuestion !== currentConfigState.pollQuestion) {
+                loadUserVoteForCurrentPoll();
+                allowChangingVoteOnce = false;
+            }
 
             const setText = (id, val) => { const el = document.getElementById(id); if (el && typeof val === "string") el.textContent = val; };
             const setHref = (id, val) => { const el = document.getElementById(id); if (el && val) el.href = val; };
@@ -704,7 +840,6 @@
             setText("announcementBtnLabel", currentConfigState.announcementBtnLabel || "Перейти");
             setHref("announcementBtn", currentConfigState.announcementUrl || "https://t.me/FoXNEWofficial");
 
-            // Якщо посилання починається з http(s) — відкривати у новій вкладці, якщо # — всередині додатку
             const annBtn = document.getElementById("announcementBtn");
             if (annBtn) {
                 const isExternal = /^https?:\/\//i.test(currentConfigState.announcementUrl || "");
@@ -755,6 +890,9 @@
             fill("adminAnnouncementText", currentConfigState.announcementText);
             fill("adminAnnouncementBtnLabel", currentConfigState.announcementBtnLabel);
             fill("adminAnnouncementUrl", currentConfigState.announcementUrl);
+            fill("adminPollQuestion", currentConfigState.pollQuestion);
+            fill("adminPollOptA", currentConfigState.pollOptA);
+            fill("adminPollOptB", currentConfigState.pollOptB);
             fill("adminLatestVideoUrl", currentConfigState.latestVideoUrl);
             fill("adminLatestVideoTitle", currentConfigState.latestVideoTitle);
             fill("adminGarageTitle", currentConfigState.garageTitle);
@@ -762,28 +900,103 @@
         }
 
         function renderPollUI() {
-            const a = Number(pollState.votesA || 0);
-            const b = Number(pollState.votesB || 0);
+            const a = Math.max(0, Number(pollState.votesA || 0));
+            const b = Math.max(0, Number(pollState.votesB || 0));
             const total = a + b;
             const pctA = total > 0 ? Math.round((a / total) * 100) : 0;
             const pctB = total > 0 ? 100 - pctA : 0;
+
             const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
             setText("pollTotalVotes", `Голосів: ${total}`);
             setText("pollPercentA", `${pctA}%`);
             setText("pollPercentB", `${pctB}%`);
+
             const barA = document.getElementById("pollBarA");
             const barB = document.getElementById("pollBarB");
             if (barA) barA.style.width = `${pctA}%`;
             if (barB) barB.style.width = `${pctB}%`;
+
+            const btnA = document.getElementById("pollOptABtn");
+            const btnB = document.getElementById("pollOptBBtn");
+            const hint = document.getElementById("pollStatusHint");
+            const changeBtn = document.getElementById("changeVoteBtn");
+
+            if (btnA) btnA.classList.toggle("voted-option", userVoteChoice === "a");
+            if (btnB) btnB.classList.toggle("voted-option", userVoteChoice === "b");
+
+            const locked = Boolean(userVoteChoice) && !allowChangingVoteOnce;
+            if (btnA) {
+                btnA.disabled = locked;
+                btnA.classList.toggle("opacity-75", locked && userVoteChoice !== "a");
+                btnA.classList.toggle("cursor-default", locked);
+            }
+            if (btnB) {
+                btnB.disabled = locked;
+                btnB.classList.toggle("opacity-75", locked && userVoteChoice !== "b");
+                btnB.classList.toggle("cursor-default", locked);
+            }
+
+            if (allowChangingVoteOnce) {
+                if (hint) hint.textContent = "Оберіть новий варіант для голосування.";
+                if (changeBtn) changeBtn.classList.add("hidden");
+            } else if (userVoteChoice) {
+                const chosenLabel = userVoteChoice === "a" ? currentConfigState.pollOptA : currentConfigState.pollOptB;
+                if (hint) hint.textContent = `Ви вже проголосували на цьому пристрої («${chosenLabel}»).`;
+                if (changeBtn) changeBtn.classList.remove("hidden");
+            } else {
+                if (hint) hint.textContent = "Натисніть на варіант, щоб проголосувати (1 голос з пристрою).";
+                if (changeBtn) changeBtn.classList.add("hidden");
+            }
         }
 
+        window.allowChangeVote = function () {
+            if (!userVoteChoice) return;
+            allowChangingVoteOnce = true;
+            renderPollUI();
+        };
+
         window.voteInPoll = async function (option) {
-            if (option === "a") pollState.votesA = Number(pollState.votesA || 0) + 1;
-            if (option === "b") pollState.votesB = Number(pollState.votesB || 0) + 1;
+            if (option !== "a" && option !== "b") return;
+            if (userVoteChoice && !allowChangingVoteOnce) {
+                renderPollUI();
+                return;
+            }
+
+            let nextA = Math.max(0, Number(pollState.votesA || 0));
+            let nextB = Math.max(0, Number(pollState.votesB || 0));
+
+            if (allowChangingVoteOnce && userVoteChoice) {
+                if (userVoteChoice === option) {
+                    allowChangingVoteOnce = false;
+                    renderPollUI();
+                    return;
+                }
+                if (userVoteChoice === "a") nextA = Math.max(0, nextA - 1);
+                if (userVoteChoice === "b") nextB = Math.max(0, nextB - 1);
+            }
+
+            if (option === "a") nextA += 1;
+            if (option === "b") nextB += 1;
+
+            pollState = { votesA: nextA, votesB: nextB };
+            saveUserVoteForCurrentPoll(option);
+            allowChangingVoteOnce = false;
             renderPollUI();
             await writeFirebaseAll("/poll.json", "PUT", pollState);
-            const hint = document.getElementById("pollStatusHint");
-            if (hint) hint.textContent = "Дякуємо! Ваш голос враховано.";
+        };
+
+        window.resetPollVotes = async function () {
+            pollState = { votesA: 0, votesB: 0 };
+            saveUserVoteForCurrentPoll(null);
+            allowChangingVoteOnce = false;
+            renderPollUI();
+            await writeFirebaseAll("/poll.json", "PUT", pollState);
+            const msg = document.getElementById("adminStatusMsg");
+            if (msg) {
+                msg.textContent = "Голоси опитування скинуто.";
+                msg.className = "p-2.5 rounded-xl text-xs font-medium mb-3 shrink-0 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300";
+                msg.classList.remove("hidden");
+            }
         };
 
         function normalizeGarageList(rawResponses = []) {
@@ -950,14 +1163,6 @@
             `).join("") : `<p class="text-gray-500 text-center py-4">Ідей поки немає.</p>`;
         };
 
-        window.shareSite = function () {
-            const url = window.location.href;
-            if (navigator.share) navigator.share({ title: document.title, url }).catch(() => {});
-            try { navigator.clipboard.writeText(url); } catch (e) {}
-            const btn = document.getElementById("shareBtnText");
-            if (btn) { btn.textContent = "Скопійовано!"; setTimeout(() => btn.textContent = "Поділитися", 1800); }
-        };
-
         // Admin Login
         let selectedProvider = "email";
         let pendingCode = "";
@@ -1020,6 +1225,9 @@
                 announcementText: (document.getElementById("adminAnnouncementText")?.value || "").trim(),
                 announcementBtnLabel: (document.getElementById("adminAnnouncementBtnLabel")?.value || "Перейти").trim(),
                 announcementUrl: (document.getElementById("adminAnnouncementUrl")?.value || "").trim(),
+                pollQuestion: (document.getElementById("adminPollQuestion")?.value || currentConfigState.pollQuestion).trim(),
+                pollOptA: (document.getElementById("adminPollOptA")?.value || currentConfigState.pollOptA).trim(),
+                pollOptB: (document.getElementById("adminPollOptB")?.value || currentConfigState.pollOptB).trim(),
                 latestVideoUrl: (document.getElementById("adminLatestVideoUrl")?.value || "").trim(),
                 latestVideoTitle: (document.getElementById("adminLatestVideoTitle")?.value || "").trim(),
                 garageTitle: (document.getElementById("adminGarageTitle")?.value || "").trim(),
@@ -1050,6 +1258,7 @@
         async function loadRemoteData() {
             const savedLocal = safeLocalGet(LOCAL_CONFIG_KEY, null);
             applyConfigToDOM(savedLocal || currentConfigState);
+            loadUserVoteForCurrentPoll();
 
             const [cfgResponses, pollResponses] = await Promise.all([
                 fetchFirebaseAll("/config.json"),
@@ -1067,6 +1276,7 @@
                     upd: remoteCfg.updatedAt || ""
                 });
                 applyConfigToDOM({ ...currentConfigState, ...remoteCfg });
+                loadUserVoteForCurrentPoll();
             }
 
             const remotePoll = pollResponses.find(r => r.ok && r.data)?.data;
@@ -1082,7 +1292,6 @@
             if (statusEl) statusEl.textContent = "Live-оновлення активне";
         }
 
-        // Автоматичне оновлення сторінки/даних при змінах у Firebase (або поверненні на вкладку)
         function initLiveAutoRefresh() {
             if (liveEventSource) {
                 try { liveEventSource.close(); } catch (e) {}
@@ -1117,7 +1326,6 @@
                 });
             } catch (e) {}
 
-            // Додаткова перевірка при поверненні користувача у додаток
             document.addEventListener("visibilitychange", async () => {
                 if (document.visibilityState === "visible") {
                     const cfgRes = await fetchFirebaseAll("/config.json");
